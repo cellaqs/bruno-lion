@@ -1,0 +1,205 @@
+/*
+ * Design tokens · Bruno Lion
+ * Fonte: Figma "Bruno Lion | Projeto" → coleções `theme`, `lion` e `type` (modos A / A+ / A++).
+ * Tamanhos em rem (base 16px) para respeitar o tamanho de fonte que a pessoa configurou no navegador.
+ */
+
+:root {
+  /* ── Primitivos usados (color/neutral, red, green, amber) ───────────── */
+  --neutral-50: #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #a1a1a1;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #171717;
+  --neutral-950: #0a0a0a;
+  --red-50: #fef2f2;
+  --red-300: #ffa2a2;
+  --red-400: #ff6467;
+  --red-700: #c10007;
+  --red-800: #9f0712;
+  --red-900: #82181a;
+  --red-950: #460809;
+  --green-700: #008236;
+  --green-800: #016630;
+  --green-900: #0d542b;
+  --green-950: #032e15;
+  --amber-50: #fffbeb;
+  --amber-600: #e17100;
+  --amber-900: #7b3306;
+  --white: #ffffff;
+
+  /* ── theme · Light ──────────────────────────────────────────────────── */
+  --surface-page: var(--white);
+  --surface-default: var(--white);
+  --surface-subtle: var(--neutral-100);
+  --surface-muted: var(--neutral-200);
+  --surface-inverse: var(--neutral-950);
+  --surface-inverse-subtle: var(--neutral-900);
+  --surface-inverse-raised: var(--neutral-800);
+
+  --foreground-default: var(--neutral-950);
+  --foreground-strong: var(--neutral-700);
+  --foreground-subtle: var(--neutral-600);
+  --foreground-inverse: var(--white);
+  --foreground-inverse-subtle: var(--neutral-300);
+  --foreground-primary: var(--red-800);
+  --foreground-primary-inverse: var(--red-300);
+  --foreground-warning-strong: var(--amber-900);
+
+  --border-default: var(--neutral-200);
+  --border-muted: var(--neutral-300);
+  --border-subtle: var(--neutral-500);
+  --border-strong: var(--neutral-950);
+  --border-inverse: var(--neutral-700);
+  --border-primary: var(--red-800);
+  --border-primary-inverse: var(--red-400);
+  --border-warning: var(--amber-600);
+
+  --primary-default: var(--red-800);
+  --primary-hover: var(--red-900);
+  --primary-pressed: var(--red-950);
+  --primary-focus: var(--red-700);
+  --secondary-default: var(--neutral-950);
+  --secondary-hover: var(--neutral-800);
+  --secondary-pressed: var(--neutral-700);
+  --success-default: var(--green-800);
+  --success-hover: var(--green-900);
+  --success-pressed: var(--green-950);
+  --warning-subtle: var(--amber-50);
+
+  /* ── lion · espaçamento ─────────────────────────────────────────────── */
+  --space-quark: 0.25rem; /* 4  */
+  --space-nano: 0.5rem; /* 8  */
+  --space-xxxs: 1rem; /* 16 */
+  --space-xxs: 1.5rem; /* 24 */
+  --space-xs: 2rem; /* 32 */
+  --space-sm: 2.5rem; /* 40 */
+  --space-md: 3rem; /* 48 */
+  --space-lg: 3.5rem; /* 56 */
+  --space-xl: 4rem; /* 64 */
+  --space-xxl: 4.5rem; /* 72 */
+  --space-xxxl: 5rem; /* 80 */
+  --space-huge: 6rem; /* 96 */
+  --space-giant: 7.5rem; /* 120 */
+
+  /* ── lion · raio, borda ─────────────────────────────────────────────── */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+  --border-hairline: 1px;
+  --border-thin: 2px;
+  --border-thick: 4px;
+
+  /* ── lion · tipografia ──────────────────────────────────────────────── */
+  --font-display: 'Funnel Display', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Onest', 'Segoe UI', system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ── type · modo A (padrão) ─────────────────────────────────────────── */
+  --scale: 1;
+  --text-caption: 1rem; /* 16 */
+  --text-small: 1.0625rem; /* 17 */
+  --text-body: 1.1875rem; /* 19 */
+  --text-lead: 1.25rem; /* 20 */
+  --text-large: 1.375rem; /* 22 */
+  --heading-xs: 1.5rem; /* 24 */
+  --heading-sm: 1.75rem; /* 28 */
+  --heading-md: 2.5rem; /* 40 */
+  --heading-lg: 3rem; /* 48 */
+  --heading-xl: 3.75rem; /* 60 */
+  --heading-2xl: 4.5rem; /* 72 */
+  --display-sm: 6rem; /* 96 */
+  --display-lg: 10.9rem; /* 174.4 */
+  --target-min: 3rem; /* 48 — alvo de toque mínimo */
+
+  /* ── Movimento ──────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --container: 75rem; /* 1200 */
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --section-pad: clamp(4rem, 9vw, 7.5rem);
+  --measure: 62ch;
+}
+
+/* ── type · modo A+ (×1.125) ──────────────────────────────────────────── */
+:root[data-text='a-plus'] {
+  --scale: 1.125;
+  --text-caption: 1.125rem;
+  --text-small: 1.1953rem;
+  --text-body: 1.3359rem;
+  --text-lead: 1.4063rem;
+  --text-large: 1.5469rem;
+  --heading-xs: 1.6875rem;
+  --heading-sm: 1.9688rem;
+  --heading-md: 2.8125rem;
+  --heading-lg: 3.375rem;
+  --heading-xl: 4.2188rem;
+  --heading-2xl: 5.0063rem;
+  --display-sm: 6.525rem;
+  --display-lg: 11.025rem;
+  --target-min: 3.375rem; /* 54 */
+}
+
+/* ── type · modo A++ (×1.25) — o modo desenhado na tela "Desktop · A++" ─ */
+:root[data-text='a-plus-plus'] {
+  --scale: 1.25;
+  --text-caption: 1.25rem;
+  --text-small: 1.3281rem;
+  --text-body: 1.4844rem;
+  --text-lead: 1.5625rem;
+  --text-large: 1.7188rem;
+  --heading-xs: 1.875rem;
+  --heading-sm: 2.1875rem;
+  --heading-md: 3.05rem;
+  --heading-lg: 3.5rem;
+  --heading-xl: 4.4rem;
+  --heading-2xl: 5.1625rem;
+  --display-sm: 6.65rem;
+  --display-lg: 11.15rem;
+  --target-min: 3.75rem; /* 60 */
+}
+
+/*
+ * Títulos grandes ficam fluidos em telas estreitas (sem rolagem horizontal — WCAG 1.4.10),
+ * mas mantêm a proporção do modo de leitura escolhido via --scale.
+ */
+:root {
+  --fluid-display: min(var(--display-lg), calc((1.75rem + 8vw) * var(--scale)));
+  --fluid-h-xl: min(var(--heading-xl), calc((1.5rem + 3vw) * var(--scale)));
+  --fluid-h-lg: min(var(--heading-lg), calc((1.4rem + 2.2vw) * var(--scale)));
+  --fluid-quote: min(var(--display-sm), calc((2.5rem + 3vw) * var(--scale)));
+}
+
+/* Superfícies escuras: troca os papéis de cor e o anel de foco */
+[data-surface='dark'] {
+  --fg: var(--foreground-inverse);
+  --fg-muted: var(--foreground-inverse-subtle);
+  --fg-accent: var(--foreground-primary-inverse);
+  --accent-line: var(--border-primary-inverse);
+  --focus-ring: var(--red-300);
+  --focus-gap: var(--neutral-950);
+}
+
+:root,
+[data-surface='light'] {
+  --fg: var(--foreground-default);
+  --fg-muted: var(--foreground-strong);
+  --fg-accent: var(--foreground-primary);
+  --accent-line: var(--border-primary);
+  --focus-ring: var(--neutral-950);
+  --focus-gap: var(--white);
+}

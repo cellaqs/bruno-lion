@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR" data-text="a" data-motion="full" data-theme="default" data-layout="default" data-spacing="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bruno Lion · Personal para idosos e jiu-jitsu no Méier</title>
+    <meta
+      name="description"
+      content="Personal para idosos com movimento adaptado e turma de jiu-jitsu sem competição no Méier, Rio de Janeiro. Primeira aula gratuita."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Onest:wght@400;600;700&display=swap"
+    />
+
+    <!-- Aplica as preferências salvas antes da primeira pintura (evita a página "piscar" ou o texto pular de tamanho).
+         Quem nunca escolheu nada herda do sistema: movimento reduzido e contraste aumentado. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var mq = function (q) { return window.matchMedia(q).matches; };
+        var defaults = {
+          text: 'a',
+          spacing: 'normal',
+          theme: mq('(prefers-contrast: more)') ? 'contrast' : 'default',
+          layout: 'default',
+          motion: mq('(prefers-reduced-motion: reduce)') ? 'reduce' : 'full'
+        };
+        var allowed = {
+          text: ['a', 'a-plus', 'a-plus-plus'],
+          spacing: ['normal', 'wide'],
+          theme: ['default', 'contrast', 'calm', 'cvd'],
+          layout: ['default', 'focus'],
+          motion: ['full', 'reduce']
+        };
+        // Link com a acessibilidade já aplicada, ex.: ?tema=contrast&texto=a-plus-plus&layout=focus
+        // Vale só para a visita (não sobrescreve o que a pessoa salvou).
+        var fromUrl = {};
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var keys = { texto: 'text', espaco: 'spacing', tema: 'theme', layout: 'layout', animacoes: 'motion' };
+          for (var k in keys) if (params.has(k)) fromUrl[keys[k]] = params.get(k);
+        } catch (e) {}
+        for (var name in defaults) {
+          var value = defaults[name];
+          try {
+            var stored = localStorage.getItem('bl:' + name);
+            if (allowed[name].indexOf(stored) !== -1) value = stored;
+          } catch (e) {}
+          if (allowed[name].indexOf(fromUrl[name]) !== -1) value = fromUrl[name];
+          root.dataset[name] = value;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

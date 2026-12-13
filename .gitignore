@@ -1,0 +1,7 @@
+﻿node_modules/
+dist/
+.claude/
+docs/
+perguntas-para-o-bruno.md
+*.local
+.DS_Store

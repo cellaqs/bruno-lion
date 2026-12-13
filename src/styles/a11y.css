@@ -1,0 +1,680 @@
+/* ════════════════════════════════════════════════════════════════════
+   Menu de acessibilidade flutuante
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Botão flutuante (Figma v4): círculo de 68px só com o ícone.
+   O nome "Acessibilidade" vai para leitores de tela e aparece como etiqueta no hover/foco. */
+.a11y-fab {
+  position: fixed;
+  right: max(1.875rem, env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 4.25rem; /* 68px, maior que o alvo mínimo em qualquer tamanho de texto */
+  height: 4.25rem;
+  padding: 0;
+  border: var(--border-thin) solid var(--foreground-inverse);
+  border-radius: 50%;
+  background: var(--surface-inverse);
+  color: var(--foreground-inverse);
+  box-shadow: 0 10px 28px -8px rgb(0 0 0 / 0.45);
+  cursor: pointer;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-fast) ease;
+}
+
+.a11y-fab svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.a11y-fab:focus-visible {
+  outline-color: var(--foreground-default);
+  box-shadow: 0 0 0 3px var(--surface-page);
+  border-radius: 50%;
+}
+
+/* Etiqueta "Acessibilidade" à esquerda do botão, só no hover/foco */
+.a11y-fab__tip {
+  position: absolute;
+  right: calc(100% + 0.75rem);
+  top: 50%;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inverse);
+  color: var(--foreground-inverse);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0.25rem, -50%);
+  transition:
+    opacity var(--duration-fast) ease,
+    transform var(--duration-base) var(--ease-out);
+}
+
+.a11y-fab:hover .a11y-fab__tip,
+.a11y-fab:focus-visible .a11y-fab__tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (hover: hover) {
+  html[data-motion='full'] .a11y-fab:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* O botão não pode cobrir o fim da página (WCAG 2.4.11) */
+.site-footer {
+  padding-bottom: calc(var(--space-xl) + 4.25rem + 1.5rem);
+}
+
+/* ── Painel (dialog nativo: prende o foco, fecha com Esc, deixa o fundo inerte) ── */
+.a11y-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(32rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: var(--border-hairline) solid var(--border-default);
+  background: var(--surface-page);
+  color: var(--foreground-default);
+  box-shadow: -16px 0 48px -12px rgb(0 0 0 / 0.35);
+}
+
+.a11y-panel::backdrop {
+  background: rgb(10 10 10 / 0.35);
+}
+
+.a11y-panel__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-xxs) var(--space-xxs) var(--space-xs);
+}
+
+/* Celular: vira uma folha que sobe de baixo */
+@media (max-width: 40em) {
+  .a11y-panel {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 90dvh;
+    border-left: 0;
+    border-top: var(--border-hairline) solid var(--border-default);
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+  .a11y-panel__inner {
+    max-height: 90dvh;
+    padding: var(--space-xxxs) var(--space-xxxs) var(--space-xs);
+  }
+}
+
+html.js[data-motion='full'] .a11y-panel[open] {
+  animation: a11y-in 280ms var(--ease-out);
+}
+html.js[data-motion='full'] .a11y-panel[open]::backdrop {
+  animation: a11y-fade 280ms ease;
+}
+
+@keyframes a11y-in {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+}
+@media (max-width: 40em) {
+  @keyframes a11y-in {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+}
+@keyframes a11y-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.a11y-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xxxs);
+}
+
+.a11y-panel__title {
+  font-size: var(--heading-sm);
+  font-weight: var(--weight-bold);
+}
+
+.a11y-panel__intro {
+  margin-top: var(--space-nano);
+  color: var(--foreground-strong);
+  font-size: var(--text-small);
+}
+
+.a11y-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--target-min);
+  padding: 0 1rem;
+  border: var(--border-thin) solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--foreground-default);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.a11y-close:hover,
+.a11y-reset:hover {
+  background: var(--surface-subtle);
+}
+
+/* ── Blocos ── */
+.a11y-block {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-xxs) 0 0;
+  border: 0;
+  border-top: var(--border-hairline) solid var(--border-default);
+}
+
+/* legend não aceita bem margens: flutua e o resto limpa */
+.a11y-block > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+.a11y-block > legend + * {
+  clear: both;
+}
+
+/* "Tamanho do texto" e A / A+ / A++ na mesma linha (ajuste do Figma); quebra se faltar espaço */
+.a11y-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+.a11y-row > .a11y-block__title,
+.a11y-row > .a11y-segmented {
+  margin-bottom: 0;
+}
+
+.a11y-block__title {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--heading-xs);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+
+.a11y-block__hint,
+.a11y-why {
+  color: var(--foreground-strong);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.a11y-block__hint {
+  margin-bottom: 0.75rem;
+}
+
+.a11y-why {
+  margin-top: 0.875rem;
+}
+
+/* ── Perfis ── */
+.a11y-profiles {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.a11y-profile {
+  padding: 0.5rem 1rem 0.875rem;
+  border: var(--border-thin) solid var(--border-default);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.a11y-profile:has([aria-pressed='true']) {
+  border-color: var(--border-primary);
+  background: var(--red-50);
+}
+
+.a11y-profile__button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground-default);
+  text-align: left;
+  cursor: pointer;
+}
+
+.a11y-profile__title {
+  font-family: var(--font-display);
+  font-size: var(--text-large);
+  font-weight: var(--weight-bold);
+}
+
+/* Marcador: círculo vazio → círculo cheio com ✓ (forma, não só cor) */
+.a11y-profile__check {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: var(--border-thin) solid var(--border-subtle);
+  border-radius: 50%;
+}
+
+[aria-pressed='true'] > .a11y-profile__check {
+  border-color: var(--primary-default);
+  background: var(--primary-default);
+}
+
+[aria-pressed='true'] > .a11y-profile__check::after {
+  content: '';
+  position: absolute;
+  left: 0.42rem;
+  top: 0.18rem;
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--surface-page);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.a11y-profile__text {
+  color: var(--foreground-strong);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+/* ── Tamanho do texto: controle segmentado com rádios nativos ── */
+.a11y-segmented {
+  display: inline-flex;
+  gap: 0.125rem;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem;
+  border: var(--border-hairline) solid var(--border-muted);
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+}
+
+.a11y-segmented__option {
+  position: relative;
+}
+
+.a11y-segmented__option input,
+.a11y-choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.a11y-segmented__label {
+  display: grid;
+  place-items: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 0.875rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.a11y-segmented__option input:checked + .a11y-segmented__label {
+  background: var(--foreground-default);
+  color: var(--surface-page);
+}
+
+.a11y-segmented__option input:focus-visible + .a11y-segmented__label {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Interruptores ── */
+.a11y-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xxxs);
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--foreground-default);
+  text-align: left;
+  cursor: pointer;
+}
+
+.a11y-switch__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.a11y-switch__label {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.a11y-switch__hint {
+  color: var(--foreground-strong);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+/* Trilho com borda ≥ 3:1 mesmo desligado; ligado = cheio + bolinha à direita */
+.a11y-switch__track {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 1.875rem;
+  border: var(--border-thin) solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  transition:
+    background-color var(--duration-base) ease,
+    border-color var(--duration-base) ease;
+}
+
+.a11y-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 0.1875rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--foreground-strong);
+  transform: translateY(-50%);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.a11y-switch[aria-checked='true'] .a11y-switch__track {
+  border-color: var(--primary-default);
+  background: var(--primary-default);
+}
+
+.a11y-switch[aria-checked='true'] .a11y-switch__thumb {
+  background: var(--surface-page);
+  transform: translate(1.375rem, -50%);
+}
+
+/* ── Escolhas com prévia (cores e organização) ── */
+.a11y-choices {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.a11y-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: var(--target-min);
+  padding: 0.75rem 1rem;
+  border: var(--border-thin) solid var(--border-default);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.a11y-choice:hover {
+  border-color: var(--border-subtle);
+}
+
+.a11y-choice:has(input:checked) {
+  border-color: var(--border-primary);
+  background: var(--red-50);
+}
+
+.a11y-choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Selecionado também ganha um ✓ no canto (não depende só de cor) */
+.a11y-choice:has(input:checked)::after {
+  content: '✓';
+  margin-left: auto;
+  color: var(--foreground-primary);
+  font-size: var(--text-large);
+  font-weight: var(--weight-bold);
+}
+
+.a11y-choice__swatch {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: 0.75rem;
+}
+
+.a11y-choice__swatch span {
+  flex: 1;
+}
+
+.a11y-choice__layout {
+  display: grid;
+  flex-shrink: 0;
+  gap: 3px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 5px;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: 0.75rem;
+}
+
+.a11y-choice__layout span {
+  border-radius: 2px;
+  background: var(--foreground-subtle);
+  opacity: 0.55;
+}
+
+.a11y-choice__layout--default {
+  grid-template-columns: 1fr 1fr;
+}
+.a11y-choice__layout--default span:first-child {
+  grid-column: 1 / -1;
+}
+.a11y-choice__layout--focus {
+  grid-template-columns: 1fr;
+}
+
+.a11y-choice__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.a11y-choice__name {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.a11y-choice__hint {
+  color: var(--foreground-strong);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+/* ── Rodapé do painel ── */
+.a11y-panel__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxs);
+  padding-top: var(--space-xxs);
+  border-top: var(--border-hairline) solid var(--border-default);
+}
+
+.a11y-reset {
+  align-self: flex-start;
+  min-height: var(--target-min);
+  padding: 0 1.25rem;
+  border: var(--border-thin) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--foreground-default);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+@media print {
+  .a11y-fab {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Organização "Leitura focada"
+   GAIA G08 (modo de leitura) · G11 (espaço em branco) · COGA (estrutura clara)
+   ════════════════════════════════════════════════════════════════════ */
+.page-index {
+  display: none;
+}
+
+:root[data-layout='focus'] {
+  --container: 46rem; /* ~70 caracteres por linha: dentro dos 80 da WCAG 1.4.8 */
+}
+
+html[data-layout='focus'] .page-index {
+  display: block;
+  padding-block: var(--space-xl) var(--space-xxs);
+  border-bottom: var(--border-hairline) solid var(--border-default);
+  background: var(--surface-default);
+}
+
+.page-index__title {
+  margin-bottom: var(--space-xxxs);
+  font-size: var(--heading-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.page-index__list {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.5em;
+  list-style: decimal;
+  font-size: var(--text-large);
+}
+
+.page-index__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--foreground-default);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.page-index__list li::marker {
+  color: var(--foreground-primary);
+  font-weight: var(--weight-bold);
+}
+
+/* Tudo numa coluna só */
+html[data-layout='focus'] :is(.service-grid, .quote-grid, .steps, .about, .adaptation, .card-grid--2, .card-grid--4, .card-grid--3) {
+  grid-template-columns: 1fr;
+}
+html[data-layout='focus'] .steps > li:last-child {
+  grid-column: auto;
+}
+html[data-layout='focus'] .site-footer__inner {
+  grid-template-columns: 1fr;
+}
+html[data-layout='focus'] .site-footer__links {
+  grid-column: auto;
+}
+
+/* Sem enfeites e imagens menores */
+html[data-layout='focus'] .personal__watermark {
+  display: none;
+}
+html[data-layout='focus'] .hero {
+  min-height: clamp(14rem, 30vw, 22rem);
+}
+html[data-layout='focus'] .about__photo {
+  aspect-ratio: 4 / 3;
+  max-height: 26rem;
+}
+html[data-layout='focus'] .service-card__media {
+  aspect-ratio: 16 / 9;
+}
+
+/* Cada seção é um bloco claro, com "Parte N de 8" para a pessoa saber onde está */
+html[data-layout='focus'] main {
+  counter-reset: parte;
+}
+html[data-layout='focus'] main > .section {
+  counter-increment: parte;
+  border-top: var(--border-thick) solid var(--border-subtle);
+}
+html[data-layout='focus'] main > .section .section-header::before {
+  /* 8 = número de seções da página; atualizar se entrar ou sair alguma */
+  content: 'Parte ' counter(parte) ' de 8';
+  align-self: flex-start;
+  padding: 0.25rem 0.875rem;
+  border: var(--border-hairline) solid currentColor;
+  border-radius: var(--radius-pill);
+  color: var(--fg-muted);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   "Mais espaço entre linhas e letras" — valores da WCAG 1.4.12
+   ════════════════════════════════════════════════════════════════════ */
+html[data-spacing='wide'] :is(p, li, dd, dt, td, th, blockquote, address, .btn, .faq__question, .site-nav__link) {
+  line-height: 1.85;
+  letter-spacing: 0.05em;
+  word-spacing: 0.16em;
+}
+
+html[data-spacing='wide'] :is(.section-title, .service-card__title, .adaptation__title, .hero__title) {
+  letter-spacing: 0;
+  word-spacing: 0.08em;
+}
+
+/* Espaço depois de parágrafo: 2× o tamanho da fonte */
+html[data-spacing='wide'] .stack-md > * + * {
+  margin-top: 2em;
+}

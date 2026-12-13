@@ -1,0 +1,181 @@
+/*
+ * Temas de cor (menu de acessibilidade → "Cores e contraste").
+ * Todo texto continua AAA (≥ 7:1) em todos os temas — conferido com script de contraste.
+ *
+ * Como funciona: os tokens semânticos (theme) apontam para os primitivos (lion).
+ * Cada tema troca primitivos e, quando precisa, semânticos — os componentes não mudam.
+ */
+
+/* ════════════════════════════════════════════════════════════════════
+   Alto contraste — fundo preto, texto branco, destaques amarelos.
+   Mesmo padrão do "Alto Contraste" do eMAG (governo federal).
+   Para baixa visão e perda de sensibilidade ao contraste com a idade.
+   ════════════════════════════════════════════════════════════════════ */
+:root[data-theme='contrast'] {
+  --white: #ffffff;
+  --neutral-50: #000000;
+  --neutral-100: #ffffff;
+  --neutral-200: #ffffff;
+  --neutral-300: #ffffff;
+  --neutral-400: #ffffff;
+  --neutral-600: #ffffff;
+  --neutral-700: #000000;
+  --neutral-800: #000000;
+  --neutral-900: #000000;
+  --neutral-950: #000000;
+  --red-50: #000000;
+  --red-300: #ffe600;
+  --red-400: #ffe600;
+  --red-700: #ffe600;
+  --red-800: #ffe600;
+  --red-900: #ffe600;
+
+  --surface-page: #000000;
+  --surface-default: #000000;
+  --surface-subtle: #000000;
+  --surface-muted: #000000;
+  --surface-inverse: #000000;
+  --surface-inverse-subtle: #000000;
+  --surface-inverse-raised: #000000;
+  --foreground-default: #ffffff;
+  --foreground-strong: #ffffff;
+  --foreground-subtle: #ffffff;
+  --foreground-inverse: #ffffff;
+  --foreground-inverse-subtle: #ffffff;
+  --foreground-primary: #ffe600;
+  --foreground-primary-strong: #ffe600;
+  --foreground-primary-inverse: #ffe600;
+  --foreground-warning-strong: #ffe600;
+  --border-default: #ffffff;
+  --border-muted: #ffffff;
+  --border-subtle: #ffffff;
+  --border-strong: #ffffff;
+  --border-inverse: #ffffff;
+  --border-primary: #ffe600;
+  --border-primary-inverse: #ffe600;
+  --border-warning: #ffe600;
+  --border-card: #ffffff;
+  --warning-subtle: #000000;
+  --card-shadow: none;
+  color-scheme: dark;
+}
+
+:root[data-theme='contrast'],
+:root[data-theme='contrast'] [data-surface] {
+  --focus-ring: #ffffff;
+  --focus-gap: #000000;
+}
+
+/* Botões: amarelo com texto preto (16.6:1); o secundário vira contorno branco */
+:root[data-theme='contrast'] :is(.btn--primary, .btn--success, .btn--dark) {
+  background: #ffe600;
+  border-color: #ffe600;
+  color: #000000;
+}
+:root[data-theme='contrast'] :is(.btn--primary, .btn--success, .btn--dark):hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+:root[data-theme='contrast'] .btn--light {
+  background: #000000;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Contornos mais grossos e links sempre sublinhados */
+:root[data-theme='contrast'] :is(.service-card, .step-card, .quote) {
+  border-width: 2px;
+}
+:root[data-theme='contrast'] .site-nav__link {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+/* Com tudo preto, uma linha branca marca onde cada seção começa */
+:root[data-theme='contrast'] main > section + section {
+  border-top: 2px solid #ffffff;
+}
+:root[data-theme='contrast'] .hero__scrim {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.7) 45%, rgb(0 0 0 / 0.2) 100%);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Tons suaves — menos saturação, fundo creme, sem brilho forte.
+   GOV.UK (pôster de autismo): "use cores simples, evite cores fortes e contrastantes".
+   GAIA G09: eliminar distrações. O texto continua AAA.
+   ════════════════════════════════════════════════════════════════════ */
+:root[data-theme='calm'] {
+  --neutral-50: #f1ece4;
+  --neutral-100: #f3efe9;
+  --neutral-700: #4a4541;
+  --neutral-800: #34312e;
+  --neutral-900: #2a2826;
+  --neutral-950: #2a2826;
+  --red-50: #f1e4df;
+  --red-300: #e8b4a8;
+  --red-400: #d49a8c;
+  --red-700: #7a3434;
+  --red-800: #7a3434;
+  --red-900: #6a2c2c;
+  --red-950: #4f2121;
+  --green-800: #2f5a45;
+  --green-900: #264a39;
+  --green-950: #1c382b;
+
+  --surface-page: #f6f3ee;
+  --surface-default: #f6f3ee;
+  --surface-subtle: #ece7df;
+  --surface-muted: #e2dcd2;
+  --surface-inverse: #2a2826;
+  --surface-inverse-subtle: #2a2826;
+  --surface-inverse-raised: #34312e;
+  --foreground-default: #262422;
+  --foreground-strong: #4a4541;
+  --foreground-subtle: #4a4541;
+  --foreground-inverse: #f3efe9;
+  --foreground-inverse-subtle: #d9d3ca;
+  --foreground-primary-inverse: #e8b4a8;
+  --border-default: #ddd5c9;
+  --border-muted: #cfc7bb;
+  --border-subtle: #8a8279;
+  --border-strong: #262422;
+  --border-inverse: #4a4541;
+  --border-card: #cfc7bb;
+  --card-shadow: none;
+}
+
+/* Fotos com menos saturação; marca-d'água decorativa sai */
+:root[data-theme='calm'] img:not(.personal__watermark) {
+  filter: saturate(0.55);
+}
+:root[data-theme='calm'] .about__photo img {
+  filter: grayscale(1) contrast(0.95);
+}
+:root[data-theme='calm'] .personal__watermark {
+  display: none;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Daltonismo — vermelho e verde viram azul e vermelhão (laranja escuro),
+   par que pessoas com deficiência vermelho-verde distinguem
+   (princípios de Okabe & Ito, Color Universal Design).
+   Tons escurecidos para manter 7:1. ~8% dos homens têm deficiência
+   vermelho-verde (Birch, 2012).
+   ════════════════════════════════════════════════════════════════════ */
+:root[data-theme='cvd'] {
+  --red-50: #e6f1f8;
+  --red-300: #8fcdf2;
+  --red-400: #8fcdf2;
+  --red-700: #005a8f;
+  --red-800: #004c7a;
+  --red-900: #003a5e;
+  --red-950: #002a44;
+  --green-700: #a64000;
+  --green-800: #943800;
+  --green-900: #7a2e00;
+  --green-950: #5c2200;
+}
+
+/* Além da cor, um sinal que não depende dela: botões ganham contorno */
+:root[data-theme='cvd'] :is(.btn--primary, .btn--success) {
+  border-color: currentColor;
+}
